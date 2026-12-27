@@ -1,0 +1,15 @@
+Date: 2026-12-27
+Code: tag v1.0.0, then main, merge commit b587be6 (v1.1.0)
+Command: both versions started one after the other on the same database file
+
+Step 1: application from tag v1.0.0: {'status': 'ok', 'version': '1.0.0', 'schema_version': 2}
+   {'id': 3, 'title': 'Send the report', 'description': None, 'status': 'done', 'created_at': '2026-12-27T15:05:37+00:00', 'updated_at': '2026-12-27T15:05:37+00:00'}
+   {'id': 2, 'title': 'Buy a notebook', 'description': None, 'status': 'todo', 'created_at': '2026-12-27T15:05:37+00:00', 'updated_at': None}
+   {'id': 1, 'title': 'Read chapter 3', 'description': 'Before the exam', 'status': 'todo', 'created_at': '2026-12-27T15:05:37+00:00', 'updated_at': None}
+Step 2: same database, application from main b587be6: {'status': 'ok', 'version': '1.1.0', 'schema_version': 3}
+   {'id': 3, 'title': 'Send the report', 'description': None, 'status': 'done', 'priority': 'medium', 'created_at': '2026-12-27T15:05:37+00:00', 'updated_at': '2026-12-27T15:05:37+00:00'}
+   {'id': 2, 'title': 'Buy a notebook', 'description': None, 'status': 'todo', 'priority': 'medium', 'created_at': '2026-12-27T15:05:37+00:00', 'updated_at': None}
+   {'id': 1, 'title': 'Read chapter 3', 'description': 'Before the exam', 'status': 'todo', 'priority': 'medium', 'created_at': '2026-12-27T15:05:37+00:00', 'updated_at': None}
+All old fields unchanged: True
+All old tasks are medium: True
+Stored in the database: [(1, 'medium'), (2, 'medium'), (3, 'medium')]

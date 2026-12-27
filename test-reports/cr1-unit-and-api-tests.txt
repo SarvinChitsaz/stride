@@ -1,7 +1,11 @@
+Date: 2026-12-27
+Code: main, merge commit b587be6 (v1.1.0)
+Command: pytest -m "not e2e" -v --cov --cov-report=term-missing
+
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /root/venv/bin/python3
 cachedir: .pytest_cache
-rootdir: /root/stride
+rootdir: /root/m/pub
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0, cov-7.1.0
@@ -244,7 +248,7 @@ tests/test_validation.py::test_cr1_ac1_priority_cannot_be_cleared PASSED [ 99%]
 tests/test_validation.py::test_cr1_errors_of_all_fields_are_reported_together PASSED [100%]
 
 =============================== warnings summary ===============================
-../venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10
+../../venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10
   /root/venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
     from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
 
@@ -262,4 +266,4 @@ app/validation.py     108      2    98%   93, 115
 TOTAL                 411      6    99%
 
 6 files skipped due to complete coverage.
-================ 235 passed, 34 deselected, 1 warning in 6.16s =================
+================ 235 passed, 34 deselected, 1 warning in 9.90s =================

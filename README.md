@@ -101,6 +101,7 @@ pip install -r requirements-dev.txt
 | One test case, e.g. TC-13 | `pytest -k tc13 -v` |
 | Regression tests for the Phase 2 bugs | `pytest tests/test_bug_regressions.py -v` |
 | Only the tests of change request CR-1 (priority) | `pytest -k cr1 -v` |
+| The two CR-1 acceptance test cases TC-21 and TC-22 | `pytest -k "tc21 or tc22" -v` |
 | Only the browser (end-to-end) tests | `pytest -m e2e` |
 | Lint | `ruff check .` |
 | Random-input robustness check (3,000 seeded requests) | `python -m scripts.fuzz_api` |
@@ -120,6 +121,8 @@ tests/test_repository.py        database layer
 tests/test_api.py               HTTP API (Sprint 1 and 2 acceptance criteria)
 tests/test_phase2_cases.py      Phase 2 test cases TC-01..TC-18 (EP and BVA)
 tests/test_bug_regressions.py   one regression test per Phase 2 bug / review finding
+tests/test_cr1_acceptance.py    CR-1 test cases TC-21 and TC-22 (API and database)
+tests/e2e/test_cr1_acceptance_ui.py  the same two cases in the browser
 tests/e2e/test_ui.py            browser tests (Sprint 1 and 2)
 tests/e2e/test_phase2_ui.py     Phase 2 browser test cases TC-19, TC-20
 tests/e2e/test_priority.py      browser tests for task priority (CR-1)
