@@ -19,6 +19,10 @@ MIGRATIONS: list[str] = [
     """
     ALTER TABLE tasks ADD COLUMN updated_at TEXT;
     """,
+    """
+    ALTER TABLE tasks ADD COLUMN priority TEXT NOT NULL DEFAULT 'medium'
+        CHECK (priority IN ('low', 'medium', 'high'));
+    """,
 ]
 
 SCHEMA_VERSION = len(MIGRATIONS)
@@ -47,8 +51,9 @@ class Database:
         with self.connect() as conn:
             current = conn.execute("PRAGMA user_version").fetchone()[0]
             for version in range(current, SCHEMA_VERSION):
-                conn.executescript(MIGRATIONS[version])
-                conn.execute(f"PRAGMA user_version = {version + 1}")
+                conn.executescript(
+                    f"BEGIN IMMEDIATE; {MIGRATIONS[version]} PRAGMA user_version = {version + 1}; COMMIT;"
+                )
 
     def schema_version(self) -> int:
         with self.connect() as conn:

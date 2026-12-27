@@ -12,6 +12,7 @@ const fullDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeStyle
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
 const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 const STATUS_LABEL = { todo: "To do", done: "Done" };
+const PRIORITY_LABEL = { low: "Low", medium: "Medium", high: "High" };
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -19,6 +20,7 @@ const els = {
   form: $("task-form"),
   title: $("title"),
   description: $("description"),
+  priority: $("priority"),
   titleCounter: $("title-counter"),
   descriptionCounter: $("description-counter"),
   submit: $("submit-btn"),
@@ -41,6 +43,7 @@ const els = {
   editForm: $("peek-edit"),
   "edit-title": $("edit-title"),
   "edit-description": $("edit-description"),
+  editPriority: $("edit-priority"),
   editSave: $("edit-save"),
   editFormError: $("edit-form-error"),
   confirm: $("peek-confirm"),
@@ -144,6 +147,13 @@ function paintStatus(pill, status) {
   pill.classList.toggle("is-done", status === "done");
 }
 
+const priorityLabel = (priority) => PRIORITY_LABEL[priority] ?? priority;
+
+function paintPriority(pill, priority) {
+  pill.textContent = priorityLabel(priority);
+  pill.dataset.priority = priority;
+}
+
 
 function currentTheme() {
   const forced = document.documentElement.dataset.theme;
@@ -176,8 +186,9 @@ function renderRow(task, { isNew = false } = {}) {
   row.querySelector(".task-title").textContent = task.title;
   row.querySelector(".has-desc").hidden = !task.description;
   paintStatus(row.querySelector(".status-pill"), task.status);
+  paintPriority(row.querySelector(".priority-pill"), task.priority);
   row.querySelector(".task-id").textContent = String(task.id);
-  row.setAttribute("aria-label", `${task.title}, ${statusLabel(task.status)}. Open details`);
+  row.setAttribute("aria-label", `${task.title}, ${statusLabel(task.status)}, ${priorityLabel(task.priority)} priority. Open details`);
 
   const check = row.querySelector(".task-check");
   check.checked = done;
@@ -269,6 +280,7 @@ function fillPeek(task) {
   els.peekStatus.setAttribute(
     "aria-label", `Status: ${statusLabel(task.status)}. Click to mark as ${task.status === "done" ? "not done" : "done"}`,
   );
+  paintPriority($("peek-priority"), task.priority);
   const time = $("peek-created");
   time.dateTime = task.created_at;
   time.textContent = fullDate.format(created);
@@ -333,6 +345,7 @@ function startEdit() {
   clearEditErrors();
   els["edit-title"].value = task.title;
   els["edit-description"].value = task.description ?? "";
+  els.editPriority.value = task.priority;
   updateEditCounter("title");
   updateEditCounter("description");
   els.peekView.hidden = true;
@@ -362,6 +375,7 @@ async function saveEdit(event) {
   const changes = {};
   if (payload.title !== task.title) changes.title = payload.title;
   if (payload.description !== (task.description ?? null)) changes.description = payload.description;
+  if (els.editPriority.value !== task.priority) changes.priority = els.editPriority.value;
   if (Object.keys(changes).length === 0) {
     cancelEdit();
     return;
@@ -568,7 +582,7 @@ async function submitTask(event) {
   }
 
   els.submit.disabled = true;
-  const result = await createTask(payload);
+  const result = await createTask({ ...payload, priority: els.priority.value });
   els.submit.disabled = false;
 
   if (result.ok) {
@@ -646,7 +660,7 @@ for (const field of ["title", "description"]) {
   });
 }
 
-const TEXT_FIELD = "textarea, input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])";
+const TEXT_FIELD = "textarea, select, input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])";
 const isTextField = (el) => Boolean(el && (el.isContentEditable || el.matches?.(TEXT_FIELD)));
 
 document.addEventListener("keydown", (e) => {

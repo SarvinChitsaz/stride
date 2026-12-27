@@ -9,6 +9,15 @@ class TaskStatus(str, Enum):
     DONE = "done"
 
 
+class TaskPriority(str, Enum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+
+
+DEFAULT_PRIORITY = TaskPriority.MEDIUM
+
+
 @dataclass(frozen=True)
 class Task:
     id: int
@@ -17,6 +26,7 @@ class Task:
     status: TaskStatus
     created_at: str
     updated_at: str | None = None
+    priority: TaskPriority = DEFAULT_PRIORITY
 
     def to_dict(self) -> dict:
         return {
@@ -24,6 +34,7 @@ class Task:
             "title": self.title,
             "description": self.description,
             "status": self.status.value,
+            "priority": self.priority.value,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
         }

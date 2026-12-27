@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.database import SCHEMA_VERSION
@@ -111,7 +112,7 @@ def test_pbi04_ac1_ac2_list_returns_all_fields_newest_first(client: TestClient):
         client.post("/api/tasks", json={"title": title})
     tasks = client.get("/api/tasks").json()
     assert [t["title"] for t in tasks] == ["سوم", "دوم", "اول"]
-    assert set(tasks[0]) == {"id", "title", "description", "status", "created_at", "updated_at"}
+    assert set(tasks[0]) == {"id", "title", "description", "status", "priority", "created_at", "updated_at"}
     assert tasks[0]["updated_at"] is None
     assert all(t["status"] == "todo" for t in tasks)
 
@@ -155,7 +156,7 @@ def test_pbi03_ac5_db_path_from_environment(tmp_path, monkeypatch):
 def test_health(client: TestClient):
     body = client.get("/api/health").json()
     assert body["status"] == "ok"
-    assert body["schema_version"] == SCHEMA_VERSION == 2
+    assert body["schema_version"] == SCHEMA_VERSION == 3
 
 
 def test_frontend_is_served_with_security_headers(client: TestClient):
@@ -359,3 +360,63 @@ def test_pbi20_ac3_new_tasks_still_start_as_todo(client: TestClient):
     task = add(client)
     client.patch(f"/api/tasks/{task['id']}", json={"status": "done"})
     assert add(client, "تازه")["status"] == "todo"
+
+
+@pytest.mark.parametrize("priority", ["low", "medium", "high"])
+def test_cr1_ac1_create_with_each_priority(client: TestClient, priority):
+    res = client.post("/api/tasks", json={"title": "x", "priority": priority})
+    assert res.status_code == 201
+    assert res.json()["priority"] == priority
+    assert client.get("/api/tasks").json()[0]["priority"] == priority
+
+
+@pytest.mark.parametrize("extra", [{}, {"priority": None}])
+def test_cr1_ac2_priority_defaults_to_medium(client: TestClient, extra):
+    res = client.post("/api/tasks", json={"title": "x", **extra})
+    assert res.status_code == 201
+    assert res.json()["priority"] == "medium"
+
+
+@pytest.mark.parametrize("bad", ["urgent", "High", " low", ""])
+def test_cr1_ac1_invalid_priority_is_rejected(client: TestClient, bad):
+    created = client.post("/api/tasks", json={"title": "x", "priority": bad})
+    assert created.status_code == 422
+    assert codes(created) == {"priority": "priority_invalid"}
+    assert client.get("/api/tasks").json() == []
+
+    task = client.post("/api/tasks", json={"title": "x"}).json()
+    edited = client.patch(f"/api/tasks/{task['id']}", json={"priority": bad})
+    assert edited.status_code == 422
+    assert codes(edited) == {"priority": "priority_invalid"}
+    assert client.get(f"/api/tasks/{task['id']}").json() == task
+
+
+@pytest.mark.parametrize("bad", [1, True, ["high"]])
+def test_cr1_ac1_non_text_priority_is_rejected(client: TestClient, bad):
+    res = client.post("/api/tasks", json={"title": "x", "priority": bad})
+    assert res.status_code == 422
+    assert codes(res) == {"priority": "invalid_type"}
+
+
+def test_cr1_ac4_changing_priority_keeps_the_other_fields(client: TestClient):
+    task = client.post("/api/tasks", json={"title": "x", "description": "y"}).json()
+    client.patch(f"/api/tasks/{task['id']}", json={"status": "done"})
+    res = client.patch(f"/api/tasks/{task['id']}", json={"priority": "high"})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["priority"] == "high"
+    assert {k: body[k] for k in ("id", "title", "description", "status", "created_at")} == {
+        "id": task["id"],
+        "title": "x",
+        "description": "y",
+        "status": "done",
+        "created_at": task["created_at"],
+    }
+
+
+def test_cr1_ac6_priority_survives_app_restart(db_path):
+    with TestClient(create_app(db_path)) as first_run:
+        task = first_run.post("/api/tasks", json={"title": "x", "priority": "low"}).json()
+        first_run.patch(f"/api/tasks/{task['id']}", json={"priority": "high"})
+    with TestClient(create_app(db_path)) as second_run:
+        assert second_run.get("/api/tasks").json()[0]["priority"] == "high"

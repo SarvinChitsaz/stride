@@ -4,6 +4,7 @@ import sqlite3
 
 import pytest
 
+import app.database as database_module
 from app.database import MIGRATIONS, SCHEMA_VERSION, Database
 from app.models import TaskStatus
 from app.repository import TaskRepository
@@ -171,8 +172,58 @@ def test_pbi20_ac2_v1_database_is_upgraded_without_data_loss(db_path):
 
     db = Database(db_path)
     db.initialize()
-    assert db.schema_version() == SCHEMA_VERSION == 2
+    assert db.schema_version() == SCHEMA_VERSION == 3
     repo = TaskRepository(db)
     [task] = repo.list_all()
     assert (task.title, task.description, task.updated_at) == ("از اسپرینت ۱", "قدیمی", None)
     assert repo.update(task.id, TaskChanges(values={"status": "done"})).status is TaskStatus.DONE
+
+
+def test_cr1_ac7_v1_0_0_database_is_upgraded_and_old_tasks_become_medium(db_path):
+    old_rows = [
+        (1, "Buy bread", None, "todo", "2026-11-20T08:00:00+00:00", None),
+        (4, "گزارش", "فاز دوم", "done", "2026-12-01T09:30:00+00:00", "2026-12-02T10:00:00+00:00"),
+    ]
+    with sqlite3.connect(db_path) as conn:
+        for script in MIGRATIONS[:2]:
+            conn.executescript(script)
+        conn.executemany(
+            "INSERT INTO tasks (id, title, description, status, created_at, updated_at)"
+            " VALUES (?, ?, ?, ?, ?, ?)",
+            old_rows,
+        )
+        conn.execute("PRAGMA user_version = 2")
+    conn.close()
+
+    db = Database(db_path)
+    db.initialize()
+    db.initialize()
+
+    assert db.schema_version() == 3
+    with db.connect() as conn:
+        rows = conn.execute(
+            "SELECT id, title, description, status, created_at, updated_at, priority FROM tasks ORDER BY id"
+        ).fetchall()
+    assert [tuple(r) for r in rows] == [(*old, "medium") for old in old_rows]
+
+
+@pytest.mark.parametrize("value", ["urgent", "High", "", None])
+def test_cr1_ac1_database_rejects_unknown_priority(database: Database, value):
+    with pytest.raises(sqlite3.IntegrityError), database.connect() as conn:
+        conn.execute(
+            "INSERT INTO tasks (title, created_at, priority) VALUES ('x', '2026-12-27T10:00:00+00:00', ?)",
+            (value,),
+        )
+
+
+def test_cr1_failed_migration_leaves_schema_unchanged_and_can_be_repeated(db_path, monkeypatch):
+    broken = [*MIGRATIONS[:2], MIGRATIONS[2] + "ALTER TABLE missing ADD COLUMN x TEXT;"]
+    monkeypatch.setattr(database_module, "MIGRATIONS", broken)
+    db = Database(db_path)
+    with pytest.raises(sqlite3.OperationalError):
+        db.initialize()
+    assert db.schema_version() == 2
+
+    monkeypatch.setattr(database_module, "MIGRATIONS", MIGRATIONS)
+    db.initialize()
+    assert db.schema_version() == 3

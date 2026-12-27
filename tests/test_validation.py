@@ -205,3 +205,23 @@ def test_all_update_errors_reported_together():
         "description": "description_too_long",
         "status": "status_invalid",
     }
+
+
+def test_cr1_ac2_new_task_priority_defaults_to_medium():
+    assert validate_new_task("x").priority == "medium"
+
+
+@pytest.mark.parametrize("value", ["low", "medium", "high"])
+def test_cr1_ac1_allowed_priorities(value):
+    assert validate_new_task("x", priority=value).priority == value
+    assert validate_task_update({"priority": value}).values == {"priority": value}
+
+
+def test_cr1_ac1_priority_cannot_be_cleared():
+    assert update_codes({"priority": None}) == {"priority": "priority_invalid"}
+
+
+def test_cr1_errors_of_all_fields_are_reported_together():
+    with pytest.raises(TaskValidationError) as exc:
+        validate_new_task("", priority="urgent")
+    assert error_codes(exc) == {"title": "title_required", "priority": "priority_invalid"}
