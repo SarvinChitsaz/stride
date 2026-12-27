@@ -155,7 +155,7 @@ def test_pbi03_ac5_db_path_from_environment(tmp_path, monkeypatch):
 def test_health(client: TestClient):
     body = client.get("/api/health").json()
     assert body["status"] == "ok"
-    assert body["schema_version"] == SCHEMA_VERSION == 2
+    assert body["schema_version"] == SCHEMA_VERSION == 3
 
 
 def test_frontend_is_served_with_security_headers(client: TestClient):
