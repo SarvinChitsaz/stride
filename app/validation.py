@@ -5,9 +5,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from app.config import DESCRIPTION_MAX_LENGTH, TITLE_MAX_LENGTH
-from app.models import TaskStatus
+from app.models import DEFAULT_PRIORITY, TaskPriority, TaskStatus
 
-UPDATABLE_FIELDS = ("title", "description", "status")
+UPDATABLE_FIELDS = ("title", "description", "status", "priority")
 
 _INVISIBLE_CATEGORIES = {"Zs", "Zl", "Zp", "Cc", "Cf"}
 _ALLOWED_DESCRIPTION_CONTROLS = {"\n", "\r", "\t"}
@@ -37,6 +37,7 @@ class TaskValidationError(Exception):
 class NewTaskData:
     title: str
     description: str | None
+    priority: str = DEFAULT_PRIORITY.value
 
 
 @dataclass(frozen=True)
@@ -107,16 +108,28 @@ def _validate_description(raw: object) -> tuple[str | None, FieldError | None]:
     return description, None
 
 
-def validate_new_task(title: object, description: object = None) -> NewTaskData:
+def _validate_priority(raw: object) -> tuple[str | None, FieldError | None]:
+    if isinstance(raw, str) and raw in {p.value for p in TaskPriority}:
+        return raw, None
+    if raw is not None and not isinstance(raw, str):
+        return None, FieldError("priority", "invalid_type", "Priority must be text.")
+    return None, FieldError("priority", "priority_invalid", 'Priority must be "low", "medium" or "high".')
+
+
+def validate_new_task(title: object, description: object = None, priority: object = None) -> NewTaskData:
     clean_title, title_error = _validate_title(title)
     clean_description, description_error = _validate_description(description)
 
-    errors = [e for e in (title_error, description_error) if e is not None]
+    if priority is None:
+        priority = DEFAULT_PRIORITY.value
+    clean_priority, priority_error = _validate_priority(priority)
+
+    errors = [e for e in (title_error, description_error, priority_error) if e is not None]
     if errors:
         raise TaskValidationError(errors)
 
-    assert clean_title is not None
-    return NewTaskData(title=clean_title, description=clean_description)
+    assert clean_title is not None and clean_priority is not None
+    return NewTaskData(title=clean_title, description=clean_description, priority=clean_priority)
 
 
 def _validate_status(raw: object) -> tuple[str | None, FieldError | None]:
@@ -139,12 +152,17 @@ def validate_task_update(raw: Mapping[str, object]) -> TaskChanges:
                 FieldError(
                     "body",
                     "no_changes",
-                    "Send at least one of title, description or status.",
+                    "Send at least one of title, description, status or priority.",
                 )
             ]
         )
 
-    validators = {"title": _validate_title, "description": _validate_description, "status": _validate_status}
+    validators = {
+        "title": _validate_title,
+        "description": _validate_description,
+        "status": _validate_status,
+        "priority": _validate_priority,
+    }
     values: dict[str, str | None] = {}
     errors: list[FieldError] = []
     for name in UPDATABLE_FIELDS:

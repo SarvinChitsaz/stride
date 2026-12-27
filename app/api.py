@@ -37,7 +37,7 @@ def create_task(
     response: Response,
     repo: TaskRepository = Depends(get_repository),
 ) -> dict:
-    data = validate_new_task(payload.title, payload.description)
+    data = validate_new_task(payload.title, payload.description, payload.priority)
     task = repo.add(data)
     response.headers["Location"] = f"/api/tasks/{task.id}"
     return task.to_dict()
@@ -68,7 +68,7 @@ def get_task(task_id: int, repo: TaskRepository = Depends(get_repository)) -> di
         404: {"model": ErrorOut, "description": "Task not found"},
         422: {"model": ErrorOut, "description": "Invalid input"},
     },
-    summary="Edit a task or change its status (PBI-07, PBI-08)",
+    summary="Edit a task or change its status or priority (PBI-07, PBI-08, CR-1)",
 )
 def update_task(task_id: int, payload: TaskUpdate, repo: TaskRepository = Depends(get_repository)) -> dict:
     changes = validate_task_update(payload.model_dump(exclude_unset=True))

@@ -5,10 +5,10 @@ from collections.abc import Callable
 from datetime import datetime, timezone
 
 from app.database import Database
-from app.models import Task, TaskStatus
+from app.models import Task, TaskPriority, TaskStatus
 from app.validation import UPDATABLE_FIELDS, NewTaskData, TaskChanges
 
-_COLUMNS = "id, title, description, status, created_at, updated_at"
+_COLUMNS = "id, title, description, status, priority, created_at, updated_at"
 
 MAX_TASK_ID = 2**63 - 1
 
@@ -35,14 +35,15 @@ class TaskRepository:
             status=TaskStatus(row["status"]),
             created_at=row["created_at"],
             updated_at=row["updated_at"],
+            priority=TaskPriority(row["priority"]),
         )
 
     def add(self, data: NewTaskData) -> Task:
         created_at = self._clock()
         with self._db.connect() as conn:
             cursor = conn.execute(
-                "INSERT INTO tasks (title, description, status, created_at) VALUES (?, ?, ?, ?)",
-                (data.title, data.description, TaskStatus.TODO.value, created_at),
+                "INSERT INTO tasks (title, description, status, priority, created_at) VALUES (?, ?, ?, ?, ?)",
+                (data.title, data.description, TaskStatus.TODO.value, data.priority, created_at),
             )
             task_id = cursor.lastrowid
         assert task_id is not None
@@ -52,6 +53,7 @@ class TaskRepository:
             description=data.description,
             status=TaskStatus.TODO,
             created_at=created_at,
+            priority=TaskPriority(data.priority),
         )
 
     def get(self, task_id: int) -> Task | None:

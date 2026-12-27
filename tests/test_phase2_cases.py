@@ -97,7 +97,7 @@ def test_tc05_view_list_empty_and_newest_first(client: TestClient):
     listed = all_tasks(client)
     assert [t["id"] for t in listed] == [third["id"], second["id"], first["id"]]
     assert listed[1] == second
-    assert set(listed[0]) == {"id", "title", "description", "status", "created_at", "updated_at"}
+    assert set(listed[0]) == {"id", "title", "description", "status", "priority", "created_at", "updated_at"}
 
 
 def test_tc06_view_single_task_existing_and_missing(client: TestClient):
