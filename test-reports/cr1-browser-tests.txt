@@ -1,64 +1,54 @@
+Date: 2026-12-27
+Code: main, merge commit b587be6 (v1.1.0)
+Command: pytest -m e2e -v
+
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /root/venv/bin/python3
-rootdir: /root/stride
+rootdir: /root/m/pub
 configfile: pyproject.toml
+testpaths: tests
 plugins: anyio-4.16.0, cov-7.1.0
-collecting ... collected 25 items
+collecting ... collected 269 items / 235 deselected / 34 selected
 
-tests/e2e/test_ui.py::test_pbi04_ac3_empty_state_is_shown PASSED         [  4%]
-tests/e2e/test_ui.py::test_pbi01_ac4_ac5_quick_add_puts_task_on_top_and_clears_input PASSED [  8%]
-tests/e2e/test_ui.py::test_pbi01_ac4_ac5_composer_adds_task_with_description_and_resets PASSED [ 12%]
-tests/e2e/test_ui.py::test_pbi02_ac7_empty_title_shows_error_and_is_not_saved PASSED [ 16%]
-tests/e2e/test_ui.py::test_pbi02_ac3_counter_warns_over_limit PASSED     [ 20%]
-tests/e2e/test_ui.py::test_pbi02_ac8_server_errors_shown_even_if_client_check_is_bypassed PASSED [ 24%]
-tests/e2e/test_ui.py::test_pbi04_ac4_html_in_title_is_displayed_as_text PASSED [ 28%]
-tests/e2e/test_ui.py::test_pbi03_ac2_tasks_still_there_after_reload PASSED [ 32%]
-tests/e2e/test_ui.py::test_pbi04_ac6_details_panel_shows_all_fields PASSED [ 36%]
-tests/e2e/test_ui.py::test_pbi04_ac5_server_unreachable_shows_error_and_retry PASSED [ 40%]
-tests/e2e/test_ui.py::test_pbi04_ac1_time_is_relative_with_full_date_on_hover PASSED [ 44%]
-tests/e2e/test_ui.py::test_pbi04_ac7_mobile_layout_has_no_horizontal_scroll PASSED [ 48%]
-tests/e2e/test_ui.py::test_pbi07_ac1_checkbox_marks_done_and_back PASSED [ 52%]
-tests/e2e/test_ui.py::test_pbi07_ac1_status_pill_in_details_panel_toggles PASSED [ 56%]
-tests/e2e/test_ui.py::test_pbi08_ac1_edit_title_and_description_in_details_panel PASSED [ 60%]
-tests/e2e/test_ui.py::test_pbi08_ac3_description_can_be_cleared PASSED   [ 64%]
-tests/e2e/test_ui.py::test_pbi08_ac4_invalid_new_title_shows_error_and_keeps_old PASSED [ 68%]
-tests/e2e/test_ui.py::test_pbi08_ac4_server_error_shown_even_if_client_check_is_bypassed PASSED [ 72%]
-tests/e2e/test_ui.py::test_pbi09_ac1_delete_asks_first_then_removes PASSED [ 76%]
-tests/e2e/test_ui.py::test_pbi09_ac1_deleting_last_task_shows_empty_state PASSED [ 80%]
-tests/e2e/test_ui.py::test_pbi19_ac1_editing_a_task_deleted_elsewhere_shows_message PASSED [ 84%]
-tests/e2e/test_ui.py::test_pbi19_ac1_toggling_a_task_deleted_elsewhere_shows_message PASSED [ 88%]
-tests/e2e/test_ui.py::test_pbi19_ac2_deleting_a_task_deleted_elsewhere_shows_message PASSED [ 92%]
-tests/e2e/test_ui.py::test_pbi20_ac3_keyboard_shortcuts_still_work PASSED [ 96%]
+tests/e2e/test_phase2_ui.py::test_tc19_full_task_lifecycle_in_the_browser PASSED [  2%]
+tests/e2e/test_phase2_ui.py::test_tc20_keyboard_only_status_change_and_new_task_shortcut PASSED [  5%]
+tests/e2e/test_priority.py::test_cr1_ac3_ac5_priority_is_chosen_in_the_form_and_shown_in_the_list PASSED [  8%]
+tests/e2e/test_priority.py::test_cr1_ac2_form_and_quick_add_default_to_medium PASSED [ 11%]
+tests/e2e/test_priority.py::test_cr1_ac4_ac6_priority_is_edited_and_kept_after_reload PASSED [ 14%]
+tests/e2e/test_priority.py::test_cr1_cancelled_edit_keeps_the_old_priority PASSED [ 17%]
+tests/e2e/test_priority.py::test_cr1_shortcuts_do_not_fire_while_the_priority_list_has_focus PASSED [ 20%]
+tests/e2e/test_priority.py::test_cr1_ac5_priority_is_visible_on_a_phone_screen PASSED [ 23%]
+tests/e2e/test_priority.py::test_cr1_task_names_stay_readable_next_to_the_open_details_panel PASSED [ 26%]
+tests/e2e/test_ui.py::test_pbi04_ac3_empty_state_is_shown PASSED         [ 29%]
+tests/e2e/test_ui.py::test_pbi01_ac4_ac5_quick_add_puts_task_on_top_and_clears_input PASSED [ 32%]
+tests/e2e/test_ui.py::test_pbi01_ac4_ac5_composer_adds_task_with_description_and_resets PASSED [ 35%]
+tests/e2e/test_ui.py::test_pbi02_ac7_empty_title_shows_error_and_is_not_saved PASSED [ 38%]
+tests/e2e/test_ui.py::test_pbi02_ac3_counter_warns_over_limit PASSED     [ 41%]
+tests/e2e/test_ui.py::test_pbi02_ac8_server_errors_shown_even_if_client_check_is_bypassed PASSED [ 44%]
+tests/e2e/test_ui.py::test_pbi04_ac4_html_in_title_is_displayed_as_text PASSED [ 47%]
+tests/e2e/test_ui.py::test_pbi03_ac2_tasks_still_there_after_reload PASSED [ 50%]
+tests/e2e/test_ui.py::test_pbi04_ac6_details_panel_shows_all_fields PASSED [ 52%]
+tests/e2e/test_ui.py::test_pbi04_ac5_server_unreachable_shows_error_and_retry PASSED [ 55%]
+tests/e2e/test_ui.py::test_pbi04_ac1_time_is_relative_with_full_date_on_hover PASSED [ 58%]
+tests/e2e/test_ui.py::test_pbi04_ac7_mobile_layout_has_no_horizontal_scroll PASSED [ 61%]
+tests/e2e/test_ui.py::test_pbi07_ac1_checkbox_marks_done_and_back PASSED [ 64%]
+tests/e2e/test_ui.py::test_pbi07_ac1_status_pill_in_details_panel_toggles PASSED [ 67%]
+tests/e2e/test_ui.py::test_pbi08_ac1_edit_title_and_description_in_details_panel PASSED [ 70%]
+tests/e2e/test_ui.py::test_pbi08_ac3_description_can_be_cleared PASSED   [ 73%]
+tests/e2e/test_ui.py::test_pbi08_ac4_invalid_new_title_shows_error_and_keeps_old PASSED [ 76%]
+tests/e2e/test_ui.py::test_pbi08_ac4_server_error_shown_even_if_client_check_is_bypassed PASSED [ 79%]
+tests/e2e/test_ui.py::test_pbi09_ac1_delete_asks_first_then_removes PASSED [ 82%]
+tests/e2e/test_ui.py::test_pbi09_ac1_deleting_last_task_shows_empty_state PASSED [ 85%]
+tests/e2e/test_ui.py::test_pbi19_ac1_editing_a_task_deleted_elsewhere_shows_message PASSED [ 88%]
+tests/e2e/test_ui.py::test_pbi19_ac1_toggling_a_task_deleted_elsewhere_shows_message PASSED [ 91%]
+tests/e2e/test_ui.py::test_pbi19_ac2_deleting_a_task_deleted_elsewhere_shows_message PASSED [ 94%]
+tests/e2e/test_ui.py::test_pbi20_ac3_keyboard_shortcuts_still_work PASSED [ 97%]
 tests/e2e/test_ui.py::test_pbi20_ac3_mobile_details_panel_edit_has_no_horizontal_scroll PASSED [100%]
 
 =============================== warnings summary ===============================
-../venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10
+../../venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10
   /root/venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
     from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 25 passed, 1 warning in 26.33s ========================
-============================= test session starts ==============================
-platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /root/venv/bin/python3
-rootdir: /root/stride
-configfile: pyproject.toml
-plugins: anyio-4.16.0, cov-7.1.0
-collecting ... collected 9 items
-
-tests/e2e/test_phase2_ui.py::test_tc19_full_task_lifecycle_in_the_browser PASSED [ 11%]
-tests/e2e/test_phase2_ui.py::test_tc20_keyboard_only_status_change_and_new_task_shortcut PASSED [ 22%]
-tests/e2e/test_priority.py::test_cr1_ac3_ac5_priority_is_chosen_in_the_form_and_shown_in_the_list PASSED [ 33%]
-tests/e2e/test_priority.py::test_cr1_ac2_form_and_quick_add_default_to_medium PASSED [ 44%]
-tests/e2e/test_priority.py::test_cr1_ac4_ac6_priority_is_edited_and_kept_after_reload PASSED [ 55%]
-tests/e2e/test_priority.py::test_cr1_cancelled_edit_keeps_the_old_priority PASSED [ 66%]
-tests/e2e/test_priority.py::test_cr1_shortcuts_do_not_fire_while_the_priority_list_has_focus PASSED [ 77%]
-tests/e2e/test_priority.py::test_cr1_ac5_priority_is_visible_on_a_phone_screen PASSED [ 88%]
-tests/e2e/test_priority.py::test_cr1_task_names_stay_readable_next_to_the_open_details_panel PASSED [100%]
-
-=============================== warnings summary ===============================
-../venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10
-  /root/venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
-    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 9 passed, 1 warning in 12.42s =========================
+================ 34 passed, 235 deselected, 1 warning in 49.21s ================

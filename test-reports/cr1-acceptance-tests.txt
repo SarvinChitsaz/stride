@@ -1,0 +1,23 @@
+Date: 2026-12-27
+Code: main, merge commit b587be6 (v1.1.0) with the acceptance tests added
+Command: pytest -v tests/test_cr1_acceptance.py tests/e2e/test_cr1_acceptance_ui.py
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /root/venv/bin/python3
+rootdir: /root/m/fu
+configfile: pyproject.toml
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_cr1_acceptance.py::test_cr1_tc21_new_task_with_untouched_priority_is_stored_as_medium PASSED [ 25%]
+tests/test_cr1_acceptance.py::test_cr1_tc22_medium_task_changed_to_high_is_stored_and_listed_as_high PASSED [ 50%]
+tests/e2e/test_cr1_acceptance_ui.py::test_cr1_tc21_new_task_with_untouched_priority_is_stored_as_medium PASSED [ 75%]
+tests/e2e/test_cr1_acceptance_ui.py::test_cr1_tc22_medium_task_changed_to_high_is_stored_and_listed_as_high PASSED [100%]
+
+=============================== warnings summary ===============================
+../../venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10
+  /root/venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 4 passed, 1 warning in 6.79s =========================
