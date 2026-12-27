@@ -1,6 +1,6 @@
 # Stride
 
-A web task manager, Software Engineering course project: Phase 1 (build, two Scrum sprints) and Phase 2 (quality evaluation and testing).
+A web task manager. Software Engineering course project: Phase 1 (build, two Scrum sprints) and Phase 2 (quality evaluation and testing).
 FastAPI + SQLite + plain JavaScript (no build step, works offline).
 
 Team: Sarvin Chitsaz (Scrum Master, developer) and Ilia Aghajanzadeh (Product Owner, developer)
