@@ -1,0 +1,35 @@
+[project]
+name = "stride"
+version = "1.0.0"
+description = "Stride: web task manager — Software Engineering course project (Scrum, Phases 1 and 2)"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = [
+    "e2e: browser end-to-end tests (need Playwright + Chromium; skipped otherwise)",
+    "phase2: Phase 2 designed test cases TC-01..TC-20 (Word/04-Test-Cases.docx)",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/e2e/conftest.py" = ["E402"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["def __str__"]

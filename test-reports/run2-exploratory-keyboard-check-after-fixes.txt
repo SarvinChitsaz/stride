@@ -1,0 +1,5 @@
+on row: TR.row is-new
+after tab: INPUT.task-check
+N on checkbox opens composer: True
+after Space toggle, focus: INPUT.task-check checked: True
+after click toggle, focus: INPUT.task-check

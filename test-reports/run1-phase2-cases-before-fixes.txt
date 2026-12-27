@@ -1,0 +1,1337 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- python3
+rootdir: Source
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.10, anyio-4.16.0, cov-7.1.0
+collecting ... collected 223 items / 150 deselected / 73 selected
+
+tests/e2e/test_phase2_ui.py::test_tc19_full_task_lifecycle_in_the_browser PASSED [  1%]
+tests/e2e/test_phase2_ui.py::test_tc20_keyboard_only_status_change_and_new_task_shortcut FAILED [  2%]
+tests/test_phase2_cases.py::test_tc01_create_valid_task PASSED           [  4%]
+tests/test_phase2_cases.py::test_tc02_create_with_invalid_title_is_rejected[missing] PASSED [  5%]
+tests/test_phase2_cases.py::test_tc02_create_with_invalid_title_is_rejected[null] PASSED [  6%]
+tests/test_phase2_cases.py::test_tc02_create_with_invalid_title_is_rejected[empty] PASSED [  8%]
+tests/test_phase2_cases.py::test_tc02_create_with_invalid_title_is_rejected[spaces] PASSED [  9%]
+tests/test_phase2_cases.py::test_tc02_create_with_invalid_title_is_rejected[invisible-only] PASSED [ 10%]
+tests/test_phase2_cases.py::test_tc02_create_with_invalid_title_is_rejected[number] PASSED [ 12%]
+tests/test_phase2_cases.py::test_tc03_title_length_boundaries[0-False] PASSED [ 13%]
+tests/test_phase2_cases.py::test_tc03_title_length_boundaries[1-True] PASSED [ 15%]
+tests/test_phase2_cases.py::test_tc03_title_length_boundaries[2-True] PASSED [ 16%]
+tests/test_phase2_cases.py::test_tc03_title_length_boundaries[99-True] PASSED [ 17%]
+tests/test_phase2_cases.py::test_tc03_title_length_boundaries[100-True] PASSED [ 19%]
+tests/test_phase2_cases.py::test_tc03_title_length_boundaries[101-False] PASSED [ 20%]
+tests/test_phase2_cases.py::test_tc04_description_length_boundaries[0-True] PASSED [ 21%]
+tests/test_phase2_cases.py::test_tc04_description_length_boundaries[1-True] PASSED [ 23%]
+tests/test_phase2_cases.py::test_tc04_description_length_boundaries[999-True] PASSED [ 24%]
+tests/test_phase2_cases.py::test_tc04_description_length_boundaries[1000-True] PASSED [ 26%]
+tests/test_phase2_cases.py::test_tc04_description_length_boundaries[1001-False] PASSED [ 27%]
+tests/test_phase2_cases.py::test_tc05_view_list_empty_and_newest_first PASSED [ 28%]
+tests/test_phase2_cases.py::test_tc06_view_single_task_existing_and_missing PASSED [ 30%]
+tests/test_phase2_cases.py::test_tc07_edit_title_and_description PASSED  [ 31%]
+tests/test_phase2_cases.py::test_tc08_edit_title_length_boundaries[len0] PASSED [ 32%]
+tests/test_phase2_cases.py::test_tc08_edit_title_length_boundaries[len1] PASSED [ 34%]
+tests/test_phase2_cases.py::test_tc08_edit_title_length_boundaries[len100] PASSED [ 35%]
+tests/test_phase2_cases.py::test_tc08_edit_title_length_boundaries[len101] PASSED [ 36%]
+tests/test_phase2_cases.py::test_tc09_change_status_both_ways PASSED     [ 38%]
+tests/test_phase2_cases.py::test_tc10_invalid_status_is_rejected['DONE'] PASSED [ 39%]
+tests/test_phase2_cases.py::test_tc10_invalid_status_is_rejected['in_progress'] PASSED [ 41%]
+tests/test_phase2_cases.py::test_tc10_invalid_status_is_rejected[''] PASSED [ 42%]
+tests/test_phase2_cases.py::test_tc10_invalid_status_is_rejected[' done'] PASSED [ 43%]
+tests/test_phase2_cases.py::test_tc10_invalid_status_is_rejected[None] PASSED [ 45%]
+tests/test_phase2_cases.py::test_tc10_invalid_status_is_rejected[1] PASSED [ 46%]
+tests/test_phase2_cases.py::test_tc10_invalid_status_is_rejected[True] PASSED [ 47%]
+tests/test_phase2_cases.py::test_tc11_delete_existing_task PASSED        [ 49%]
+tests/test_phase2_cases.py::test_tc12_delete_missing_or_already_deleted_task PASSED [ 50%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[GET--1] PASSED [ 52%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[GET-0] PASSED [ 53%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[GET-2^63-1] PASSED [ 54%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[GET-2^63] FAILED [ 56%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[GET-10^20] FAILED [ 57%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[PATCH--1] PASSED [ 58%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[PATCH-0] PASSED [ 60%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[PATCH-2^63-1] PASSED [ 61%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[PATCH-2^63] FAILED [ 63%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[PATCH-10^20] FAILED [ 64%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[DELETE--1] PASSED [ 65%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[DELETE-0] PASSED [ 67%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[DELETE-2^63-1] PASSED [ 68%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[DELETE-2^63] FAILED [ 69%]
+tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[DELETE-10^20] FAILED [ 71%]
+tests/test_phase2_cases.py::test_tc14_malformed_requests_are_rejected[broken-json] PASSED [ 72%]
+tests/test_phase2_cases.py::test_tc14_malformed_requests_are_rejected[array-body] PASSED [ 73%]
+tests/test_phase2_cases.py::test_tc14_malformed_requests_are_rejected[status-on-create] PASSED [ 75%]
+tests/test_phase2_cases.py::test_tc14_malformed_requests_are_rejected[id-on-create] PASSED [ 76%]
+tests/test_phase2_cases.py::test_tc14_malformed_requests_are_rejected[empty-patch] PASSED [ 78%]
+tests/test_phase2_cases.py::test_tc14_malformed_requests_are_rejected[edit-created_at] PASSED [ 79%]
+tests/test_phase2_cases.py::test_tc14_malformed_requests_are_rejected[id-not-integer] PASSED [ 80%]
+tests/test_phase2_cases.py::test_tc15_valid_character_classes_are_stored_exactly[persian-zwnj] PASSED [ 82%]
+tests/test_phase2_cases.py::test_tc15_valid_character_classes_are_stored_exactly[html] PASSED [ 83%]
+tests/test_phase2_cases.py::test_tc15_valid_character_classes_are_stored_exactly[sql] PASSED [ 84%]
+tests/test_phase2_cases.py::test_tc15_valid_character_classes_are_stored_exactly[emoji] PASSED [ 86%]
+tests/test_phase2_cases.py::test_tc15_valid_character_classes_are_stored_exactly[nfc] PASSED [ 87%]
+tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[newline] PASSED [ 89%]
+tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[tab] PASSED [ 90%]
+tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[line-separator] FAILED [ 91%]
+tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[paragraph-separator] FAILED [ 93%]
+tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[surrogate-title] FAILED [ 94%]
+tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[nul] PASSED [ 95%]
+tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[surrogate-description] FAILED [ 97%]
+tests/test_phase2_cases.py::test_tc17_all_changes_survive_a_restart PASSED [ 98%]
+tests/test_phase2_cases.py::test_tc18_sprint1_database_is_upgraded_and_usable PASSED [100%]
+
+=================================== FAILURES ===================================
+_________ test_tc20_keyboard_only_status_change_and_new_task_shortcut __________
+
+page = <Page url='http://127.0.0.1:48465/'>
+
+    def test_tc20_keyboard_only_status_change_and_new_task_shortcut(page):
+        """TC-20 | Change status + shortcuts with the keyboard only | EP (focus classes) | positive + negative.
+    
+        Focus classes: in a text field N is typed as a letter (negative: no shortcut); on a row
+        checkbox Space changes the status, focus stays there, and N opens the new-task form.
+        """
+        page.fill("#quick-title", "Focus test")
+        page.press("#quick-title", "n")  # typing in a text field: N is text, not a shortcut
+        expect(page.locator("#composer")).not_to_be_visible()
+        expect(page.locator("#quick-title")).to_have_value("Focus testn")
+        page.fill("#quick-title", "Focus test")
+        page.press("#quick-title", "Enter")
+        expect(page.locator(".row")).to_have_count(1)
+    
+        page.locator(".row").focus()
+        page.keyboard.press("Tab")  # row -> its checkbox
+        check = page.locator(".row .task-check")
+        expect(check).to_be_focused()
+        page.keyboard.press("Space")
+        expect(page.locator(".row")).to_have_class(re.compile("is-done"))
+>       expect(page.locator(".row .task-check")).to_be_focused()  # focus is not lost after the change
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Locator expected to be focused
+E       Actual value: inactive 
+E       Call log:
+E         - Expect "to_be_focused" locator(".row .task-check") with timeout 5000ms
+E         - waiting for locator(".row .task-check")
+E           14 × locator resolved to <input type="checkbox" class="task-check" title="Mark as not done" aria-label="Mark "Focus test" as not done"/>
+E              - unexpected value "inactive"
+E       
+E       Aria snapshot:
+E       - checkbox "Mark \"Focus test\" as not done" [checked]
+
+tests/e2e/test_phase2_ui.py:73: AssertionError
+___________ test_tc13_task_id_boundaries_give_404_not_500[GET-2^63] ____________
+
+client = <starlette.testclient.TestClient object at 0x7f4d6f6dee00>
+method = 'GET', task_id = 9223372036854775808
+
+    @pytest.mark.parametrize(
+        "task_id",
+        [-1, 0, SQLITE_MAX_ID, SQLITE_MAX_ID + 1, 10**20],
+        ids=["-1", "0", "2^63-1", "2^63", "10^20"],
+    )
+    @pytest.mark.parametrize("method", ["GET", "PATCH", "DELETE"])
+    def test_tc13_task_id_boundaries_give_404_not_500(client: TestClient, method: str, task_id: int):
+        """TC-13 | Invalid operations | BVA on the task id (valid ids are 1 .. 2^63-1) | negative.
+    
+        No task exists for any of these ids, so every request must end in a controlled 404.
+        """
+        create(client, "id 1 exists")
+        kwargs = {"json": {"status": "done"}} if method == "PATCH" else {}
+>       res = client.request(method, f"/api/tasks/{task_id}", **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase2_cases.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+site-packages/starlette/testclient.py:463: in request
+    return super().request(
+site-packages/httpx2/_client.py:797: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:980: in send
+    response = self._send_handling_auth(
+site-packages/httpx2/_client.py:1008: in _send_handling_auth
+    response = self._send_handling_redirects(
+site-packages/httpx2/_client.py:1043: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:1076: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/testclient.py:360: in handle_request
+    raise exc
+site-packages/starlette/testclient.py:357: in handle_request
+    portal.call(self.app, scope, receive, send)
+site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/applications.py:1199: in __call__
+    await self._native_telemetry(
+site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/middleware/base.py:197: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:54: in security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/middleware/base.py:173: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+site-packages/fastapi/routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+site-packages/fastapi/routing.py:1865: in _handle_selected
+    await original_route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1328: in handle
+    await effective_context.app(scope, receive, send)
+site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api.py:60: in get_task
+    task = repo.get(task_id)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.repository.TaskRepository object at 0x7f4d6f6ef230>
+task_id = 9223372036854775808
+
+    def get(self, task_id: int) -> Task | None:
+        with self._db.connect() as conn:
+>           row = conn.execute(
+                f"SELECT {_COLUMNS} FROM tasks WHERE id = ?",
+                (task_id,),
+            ).fetchone()
+E           OverflowError: Python int too large to convert to SQLite INTEGER
+
+app/repository.py:60: OverflowError
+___________ test_tc13_task_id_boundaries_give_404_not_500[GET-10^20] ___________
+
+client = <starlette.testclient.TestClient object at 0x7f4d6f6dcf30>
+method = 'GET', task_id = 100000000000000000000
+
+    @pytest.mark.parametrize(
+        "task_id",
+        [-1, 0, SQLITE_MAX_ID, SQLITE_MAX_ID + 1, 10**20],
+        ids=["-1", "0", "2^63-1", "2^63", "10^20"],
+    )
+    @pytest.mark.parametrize("method", ["GET", "PATCH", "DELETE"])
+    def test_tc13_task_id_boundaries_give_404_not_500(client: TestClient, method: str, task_id: int):
+        """TC-13 | Invalid operations | BVA on the task id (valid ids are 1 .. 2^63-1) | negative.
+    
+        No task exists for any of these ids, so every request must end in a controlled 404.
+        """
+        create(client, "id 1 exists")
+        kwargs = {"json": {"status": "done"}} if method == "PATCH" else {}
+>       res = client.request(method, f"/api/tasks/{task_id}", **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase2_cases.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+site-packages/starlette/testclient.py:463: in request
+    return super().request(
+site-packages/httpx2/_client.py:797: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:980: in send
+    response = self._send_handling_auth(
+site-packages/httpx2/_client.py:1008: in _send_handling_auth
+    response = self._send_handling_redirects(
+site-packages/httpx2/_client.py:1043: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:1076: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/testclient.py:360: in handle_request
+    raise exc
+site-packages/starlette/testclient.py:357: in handle_request
+    portal.call(self.app, scope, receive, send)
+site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/applications.py:1199: in __call__
+    await self._native_telemetry(
+site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/middleware/base.py:197: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:54: in security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/middleware/base.py:173: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+site-packages/fastapi/routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+site-packages/fastapi/routing.py:1865: in _handle_selected
+    await original_route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1328: in handle
+    await effective_context.app(scope, receive, send)
+site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api.py:60: in get_task
+    task = repo.get(task_id)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.repository.TaskRepository object at 0x7f4d6f6ec050>
+task_id = 100000000000000000000
+
+    def get(self, task_id: int) -> Task | None:
+        with self._db.connect() as conn:
+>           row = conn.execute(
+                f"SELECT {_COLUMNS} FROM tasks WHERE id = ?",
+                (task_id,),
+            ).fetchone()
+E           OverflowError: Python int too large to convert to SQLite INTEGER
+
+app/repository.py:60: OverflowError
+__________ test_tc13_task_id_boundaries_give_404_not_500[PATCH-2^63] ___________
+
+client = <starlette.testclient.TestClient object at 0x7f4d6f70e690>
+method = 'PATCH', task_id = 9223372036854775808
+
+    @pytest.mark.parametrize(
+        "task_id",
+        [-1, 0, SQLITE_MAX_ID, SQLITE_MAX_ID + 1, 10**20],
+        ids=["-1", "0", "2^63-1", "2^63", "10^20"],
+    )
+    @pytest.mark.parametrize("method", ["GET", "PATCH", "DELETE"])
+    def test_tc13_task_id_boundaries_give_404_not_500(client: TestClient, method: str, task_id: int):
+        """TC-13 | Invalid operations | BVA on the task id (valid ids are 1 .. 2^63-1) | negative.
+    
+        No task exists for any of these ids, so every request must end in a controlled 404.
+        """
+        create(client, "id 1 exists")
+        kwargs = {"json": {"status": "done"}} if method == "PATCH" else {}
+>       res = client.request(method, f"/api/tasks/{task_id}", **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase2_cases.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+site-packages/starlette/testclient.py:463: in request
+    return super().request(
+site-packages/httpx2/_client.py:797: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:980: in send
+    response = self._send_handling_auth(
+site-packages/httpx2/_client.py:1008: in _send_handling_auth
+    response = self._send_handling_redirects(
+site-packages/httpx2/_client.py:1043: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:1076: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/testclient.py:360: in handle_request
+    raise exc
+site-packages/starlette/testclient.py:357: in handle_request
+    portal.call(self.app, scope, receive, send)
+site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/applications.py:1199: in __call__
+    await self._native_telemetry(
+site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/middleware/base.py:197: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:54: in security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/middleware/base.py:173: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+site-packages/fastapi/routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+site-packages/fastapi/routing.py:1865: in _handle_selected
+    await original_route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1328: in handle
+    await effective_context.app(scope, receive, send)
+site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api.py:79: in update_task
+    task = repo.update(task_id, changes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.repository.TaskRepository object at 0x7f4d6ed7f590>
+task_id = 9223372036854775808, changes = TaskChanges(values={'status': 'done'})
+
+    def update(self, task_id: int, changes: TaskChanges) -> Task | None:
+        """Apply validated changes (PBI-07, PBI-08). Returns None if the task does not exist.
+    
+        Column names come only from the fixed ``UPDATABLE_FIELDS`` list; every
+        value is still bound with ``?``.
+        """
+        assert changes.values and set(changes.values) <= set(UPDATABLE_FIELDS)
+        columns = {**changes.values, "updated_at": self._clock()}
+        assignments = ", ".join(f"{name} = ?" for name in columns)
+        with self._db.connect() as conn:
+>           cursor = conn.execute(
+                f"UPDATE tasks SET {assignments} WHERE id = ?", (*columns.values(), task_id)
+            )
+E           OverflowError: Python int too large to convert to SQLite INTEGER
+
+app/repository.py:82: OverflowError
+__________ test_tc13_task_id_boundaries_give_404_not_500[PATCH-10^20] __________
+
+client = <starlette.testclient.TestClient object at 0x7f4d6f6f5480>
+method = 'PATCH', task_id = 100000000000000000000
+
+    @pytest.mark.parametrize(
+        "task_id",
+        [-1, 0, SQLITE_MAX_ID, SQLITE_MAX_ID + 1, 10**20],
+        ids=["-1", "0", "2^63-1", "2^63", "10^20"],
+    )
+    @pytest.mark.parametrize("method", ["GET", "PATCH", "DELETE"])
+    def test_tc13_task_id_boundaries_give_404_not_500(client: TestClient, method: str, task_id: int):
+        """TC-13 | Invalid operations | BVA on the task id (valid ids are 1 .. 2^63-1) | negative.
+    
+        No task exists for any of these ids, so every request must end in a controlled 404.
+        """
+        create(client, "id 1 exists")
+        kwargs = {"json": {"status": "done"}} if method == "PATCH" else {}
+>       res = client.request(method, f"/api/tasks/{task_id}", **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase2_cases.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+site-packages/starlette/testclient.py:463: in request
+    return super().request(
+site-packages/httpx2/_client.py:797: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:980: in send
+    response = self._send_handling_auth(
+site-packages/httpx2/_client.py:1008: in _send_handling_auth
+    response = self._send_handling_redirects(
+site-packages/httpx2/_client.py:1043: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:1076: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/testclient.py:360: in handle_request
+    raise exc
+site-packages/starlette/testclient.py:357: in handle_request
+    portal.call(self.app, scope, receive, send)
+site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/applications.py:1199: in __call__
+    await self._native_telemetry(
+site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/middleware/base.py:197: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:54: in security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/middleware/base.py:173: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+site-packages/fastapi/routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+site-packages/fastapi/routing.py:1865: in _handle_selected
+    await original_route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1328: in handle
+    await effective_context.app(scope, receive, send)
+site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api.py:79: in update_task
+    task = repo.update(task_id, changes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.repository.TaskRepository object at 0x7f4d6e3262d0>
+task_id = 100000000000000000000
+changes = TaskChanges(values={'status': 'done'})
+
+    def update(self, task_id: int, changes: TaskChanges) -> Task | None:
+        """Apply validated changes (PBI-07, PBI-08). Returns None if the task does not exist.
+    
+        Column names come only from the fixed ``UPDATABLE_FIELDS`` list; every
+        value is still bound with ``?``.
+        """
+        assert changes.values and set(changes.values) <= set(UPDATABLE_FIELDS)
+        columns = {**changes.values, "updated_at": self._clock()}
+        assignments = ", ".join(f"{name} = ?" for name in columns)
+        with self._db.connect() as conn:
+>           cursor = conn.execute(
+                f"UPDATE tasks SET {assignments} WHERE id = ?", (*columns.values(), task_id)
+            )
+E           OverflowError: Python int too large to convert to SQLite INTEGER
+
+app/repository.py:82: OverflowError
+__________ test_tc13_task_id_boundaries_give_404_not_500[DELETE-2^63] __________
+
+client = <starlette.testclient.TestClient object at 0x7f4d6f73af10>
+method = 'DELETE', task_id = 9223372036854775808
+
+    @pytest.mark.parametrize(
+        "task_id",
+        [-1, 0, SQLITE_MAX_ID, SQLITE_MAX_ID + 1, 10**20],
+        ids=["-1", "0", "2^63-1", "2^63", "10^20"],
+    )
+    @pytest.mark.parametrize("method", ["GET", "PATCH", "DELETE"])
+    def test_tc13_task_id_boundaries_give_404_not_500(client: TestClient, method: str, task_id: int):
+        """TC-13 | Invalid operations | BVA on the task id (valid ids are 1 .. 2^63-1) | negative.
+    
+        No task exists for any of these ids, so every request must end in a controlled 404.
+        """
+        create(client, "id 1 exists")
+        kwargs = {"json": {"status": "done"}} if method == "PATCH" else {}
+>       res = client.request(method, f"/api/tasks/{task_id}", **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase2_cases.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+site-packages/starlette/testclient.py:463: in request
+    return super().request(
+site-packages/httpx2/_client.py:797: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:980: in send
+    response = self._send_handling_auth(
+site-packages/httpx2/_client.py:1008: in _send_handling_auth
+    response = self._send_handling_redirects(
+site-packages/httpx2/_client.py:1043: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:1076: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/testclient.py:360: in handle_request
+    raise exc
+site-packages/starlette/testclient.py:357: in handle_request
+    portal.call(self.app, scope, receive, send)
+site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/applications.py:1199: in __call__
+    await self._native_telemetry(
+site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/middleware/base.py:197: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:54: in security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/middleware/base.py:173: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+site-packages/fastapi/routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+site-packages/fastapi/routing.py:1865: in _handle_selected
+    await original_route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1328: in handle
+    await effective_context.app(scope, receive, send)
+site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api.py:93: in delete_task
+    if not repo.delete(task_id):
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.repository.TaskRepository object at 0x7f4d6e439a30>
+task_id = 9223372036854775808
+
+    def delete(self, task_id: int) -> bool:
+        """Permanently delete a task (PBI-09). Returns False if it did not exist."""
+        with self._db.connect() as conn:
+>           cursor = conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           OverflowError: Python int too large to convert to SQLite INTEGER
+
+app/repository.py:93: OverflowError
+_________ test_tc13_task_id_boundaries_give_404_not_500[DELETE-10^20] __________
+
+client = <starlette.testclient.TestClient object at 0x7f4d6f73b9b0>
+method = 'DELETE', task_id = 100000000000000000000
+
+    @pytest.mark.parametrize(
+        "task_id",
+        [-1, 0, SQLITE_MAX_ID, SQLITE_MAX_ID + 1, 10**20],
+        ids=["-1", "0", "2^63-1", "2^63", "10^20"],
+    )
+    @pytest.mark.parametrize("method", ["GET", "PATCH", "DELETE"])
+    def test_tc13_task_id_boundaries_give_404_not_500(client: TestClient, method: str, task_id: int):
+        """TC-13 | Invalid operations | BVA on the task id (valid ids are 1 .. 2^63-1) | negative.
+    
+        No task exists for any of these ids, so every request must end in a controlled 404.
+        """
+        create(client, "id 1 exists")
+        kwargs = {"json": {"status": "done"}} if method == "PATCH" else {}
+>       res = client.request(method, f"/api/tasks/{task_id}", **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase2_cases.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+site-packages/starlette/testclient.py:463: in request
+    return super().request(
+site-packages/httpx2/_client.py:797: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:980: in send
+    response = self._send_handling_auth(
+site-packages/httpx2/_client.py:1008: in _send_handling_auth
+    response = self._send_handling_redirects(
+site-packages/httpx2/_client.py:1043: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:1076: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/testclient.py:360: in handle_request
+    raise exc
+site-packages/starlette/testclient.py:357: in handle_request
+    portal.call(self.app, scope, receive, send)
+site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/applications.py:1199: in __call__
+    await self._native_telemetry(
+site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/middleware/base.py:197: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:54: in security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/middleware/base.py:173: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+site-packages/fastapi/routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+site-packages/fastapi/routing.py:1865: in _handle_selected
+    await original_route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1328: in handle
+    await effective_context.app(scope, receive, send)
+site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api.py:93: in delete_task
+    if not repo.delete(task_id):
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.repository.TaskRepository object at 0x7f4d6e4382f0>
+task_id = 100000000000000000000
+
+    def delete(self, task_id: int) -> bool:
+        """Permanently delete a task (PBI-09). Returns False if it did not exist."""
+        with self._db.connect() as conn:
+>           cursor = conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           OverflowError: Python int too large to convert to SQLite INTEGER
+
+app/repository.py:93: OverflowError
+_______ test_tc16_invalid_character_classes_are_rejected[line-separator] _______
+
+client = <starlette.testclient.TestClient object at 0x7f4d6e45e8b0>
+raw_json = b'{"title": "two\\u2028lines"}', field = 'title'
+code = 'title_invalid_chars'
+
+    @pytest.mark.parametrize(
+        ("raw_json", "field", "code"),
+        [
+            (b'{"title": "two\\nlines"}', "title", "title_invalid_chars"),  # newline (control character)
+            (b'{"title": "tab\\there"}', "title", "title_invalid_chars"),
+            (b'{"title": "two\\u2028lines"}', "title", "title_invalid_chars"),  # Unicode LINE SEPARATOR
+            (b'{"title": "two\\u2029paragraphs"}', "title", "title_invalid_chars"),  # PARAGRAPH SEPARATOR
+            (b'{"title": "bad \\ud800 char"}', "title", "title_invalid_chars"),  # lone surrogate
+            (b'{"title": "ok", "description": "nul \\u0000 inside"}', "description", "description_invalid_chars"),
+            (b'{"title": "ok", "description": "bad \\udfff"}', "description", "description_invalid_chars"),
+        ],
+        ids=["newline", "tab", "line-separator", "paragraph-separator", "surrogate-title", "nul",
+             "surrogate-description"],
+    )
+    def test_tc16_invalid_character_classes_are_rejected(client: TestClient, raw_json, field, code):
+        """TC-16 | Input validation + invalid operations | EP (invalid character classes) | negative."""
+        res = client.post("/api/tasks", content=raw_json, headers={"Content-Type": "application/json"})
+>       assert res.status_code == 422
+E       assert 201 == 422
+E        +  where 201 = <Response [201 Created]>.status_code
+
+tests/test_phase2_cases.py:303: AssertionError
+____ test_tc16_invalid_character_classes_are_rejected[paragraph-separator] _____
+
+client = <starlette.testclient.TestClient object at 0x7f4d6e4617b0>
+raw_json = b'{"title": "two\\u2029paragraphs"}', field = 'title'
+code = 'title_invalid_chars'
+
+    @pytest.mark.parametrize(
+        ("raw_json", "field", "code"),
+        [
+            (b'{"title": "two\\nlines"}', "title", "title_invalid_chars"),  # newline (control character)
+            (b'{"title": "tab\\there"}', "title", "title_invalid_chars"),
+            (b'{"title": "two\\u2028lines"}', "title", "title_invalid_chars"),  # Unicode LINE SEPARATOR
+            (b'{"title": "two\\u2029paragraphs"}', "title", "title_invalid_chars"),  # PARAGRAPH SEPARATOR
+            (b'{"title": "bad \\ud800 char"}', "title", "title_invalid_chars"),  # lone surrogate
+            (b'{"title": "ok", "description": "nul \\u0000 inside"}', "description", "description_invalid_chars"),
+            (b'{"title": "ok", "description": "bad \\udfff"}', "description", "description_invalid_chars"),
+        ],
+        ids=["newline", "tab", "line-separator", "paragraph-separator", "surrogate-title", "nul",
+             "surrogate-description"],
+    )
+    def test_tc16_invalid_character_classes_are_rejected(client: TestClient, raw_json, field, code):
+        """TC-16 | Input validation + invalid operations | EP (invalid character classes) | negative."""
+        res = client.post("/api/tasks", content=raw_json, headers={"Content-Type": "application/json"})
+>       assert res.status_code == 422
+E       assert 201 == 422
+E        +  where 201 = <Response [201 Created]>.status_code
+
+tests/test_phase2_cases.py:303: AssertionError
+______ test_tc16_invalid_character_classes_are_rejected[surrogate-title] _______
+
+client = <starlette.testclient.TestClient object at 0x7f4d6f6ddf20>
+raw_json = b'{"title": "bad \\ud800 char"}', field = 'title'
+code = 'title_invalid_chars'
+
+    @pytest.mark.parametrize(
+        ("raw_json", "field", "code"),
+        [
+            (b'{"title": "two\\nlines"}', "title", "title_invalid_chars"),  # newline (control character)
+            (b'{"title": "tab\\there"}', "title", "title_invalid_chars"),
+            (b'{"title": "two\\u2028lines"}', "title", "title_invalid_chars"),  # Unicode LINE SEPARATOR
+            (b'{"title": "two\\u2029paragraphs"}', "title", "title_invalid_chars"),  # PARAGRAPH SEPARATOR
+            (b'{"title": "bad \\ud800 char"}', "title", "title_invalid_chars"),  # lone surrogate
+            (b'{"title": "ok", "description": "nul \\u0000 inside"}', "description", "description_invalid_chars"),
+            (b'{"title": "ok", "description": "bad \\udfff"}', "description", "description_invalid_chars"),
+        ],
+        ids=["newline", "tab", "line-separator", "paragraph-separator", "surrogate-title", "nul",
+             "surrogate-description"],
+    )
+    def test_tc16_invalid_character_classes_are_rejected(client: TestClient, raw_json, field, code):
+        """TC-16 | Input validation + invalid operations | EP (invalid character classes) | negative."""
+>       res = client.post("/api/tasks", content=raw_json, headers={"Content-Type": "application/json"})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase2_cases.py:302: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+site-packages/starlette/testclient.py:463: in request
+    return super().request(
+site-packages/httpx2/_client.py:797: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:980: in send
+    response = self._send_handling_auth(
+site-packages/httpx2/_client.py:1008: in _send_handling_auth
+    response = self._send_handling_redirects(
+site-packages/httpx2/_client.py:1043: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:1076: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/testclient.py:360: in handle_request
+    raise exc
+site-packages/starlette/testclient.py:357: in handle_request
+    portal.call(self.app, scope, receive, send)
+site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/applications.py:1199: in __call__
+    await self._native_telemetry(
+site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/middleware/base.py:197: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:54: in security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/middleware/base.py:173: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+site-packages/fastapi/routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+site-packages/fastapi/routing.py:1865: in _handle_selected
+    await original_route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1328: in handle
+    await effective_context.app(scope, receive, send)
+site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api.py:43: in create_task
+    task = repo.add(data)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.repository.TaskRepository object at 0x7f4d6e413ad0>
+data = NewTaskData(title='bad \ud800 char', description=None)
+
+    def add(self, data: NewTaskData) -> Task:
+        """Store a validated task. Status always starts as TODO (Sprint 1 rule)."""
+        created_at = self._clock()
+        with self._db.connect() as conn:
+>           cursor = conn.execute(
+                "INSERT INTO tasks (title, description, status, created_at) VALUES (?, ?, ?, ?)",
+                (data.title, data.description, TaskStatus.TODO.value, created_at),
+            )
+E           UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 4: surrogates not allowed
+
+app/repository.py:44: UnicodeEncodeError
+___ test_tc16_invalid_character_classes_are_rejected[surrogate-description] ____
+
+client = <starlette.testclient.TestClient object at 0x7f4d6e45ee00>
+raw_json = b'{"title": "ok", "description": "bad \\udfff"}'
+field = 'description', code = 'description_invalid_chars'
+
+    @pytest.mark.parametrize(
+        ("raw_json", "field", "code"),
+        [
+            (b'{"title": "two\\nlines"}', "title", "title_invalid_chars"),  # newline (control character)
+            (b'{"title": "tab\\there"}', "title", "title_invalid_chars"),
+            (b'{"title": "two\\u2028lines"}', "title", "title_invalid_chars"),  # Unicode LINE SEPARATOR
+            (b'{"title": "two\\u2029paragraphs"}', "title", "title_invalid_chars"),  # PARAGRAPH SEPARATOR
+            (b'{"title": "bad \\ud800 char"}', "title", "title_invalid_chars"),  # lone surrogate
+            (b'{"title": "ok", "description": "nul \\u0000 inside"}', "description", "description_invalid_chars"),
+            (b'{"title": "ok", "description": "bad \\udfff"}', "description", "description_invalid_chars"),
+        ],
+        ids=["newline", "tab", "line-separator", "paragraph-separator", "surrogate-title", "nul",
+             "surrogate-description"],
+    )
+    def test_tc16_invalid_character_classes_are_rejected(client: TestClient, raw_json, field, code):
+        """TC-16 | Input validation + invalid operations | EP (invalid character classes) | negative."""
+>       res = client.post("/api/tasks", content=raw_json, headers={"Content-Type": "application/json"})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase2_cases.py:302: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+site-packages/starlette/testclient.py:463: in request
+    return super().request(
+site-packages/httpx2/_client.py:797: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:980: in send
+    response = self._send_handling_auth(
+site-packages/httpx2/_client.py:1008: in _send_handling_auth
+    response = self._send_handling_redirects(
+site-packages/httpx2/_client.py:1043: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/httpx2/_client.py:1076: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/testclient.py:360: in handle_request
+    raise exc
+site-packages/starlette/testclient.py:357: in handle_request
+    portal.call(self.app, scope, receive, send)
+site-packages/anyio/from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:460: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/concurrent/futures/_base.py:402: in __get_result
+    raise self._exception
+site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/applications.py:1199: in __call__
+    await self._native_telemetry(
+site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/middleware/base.py:197: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/main.py:54: in security_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/starlette/middleware/base.py:173: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+site-packages/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1839: in handle
+    await self.original_router.handle(scope, receive, send)
+site-packages/fastapi/routing.py:2894: in handle
+    await included_router._handle_selected(scope, receive, send)
+site-packages/fastapi/routing.py:1865: in _handle_selected
+    await original_route.handle(scope, receive, send)
+site-packages/fastapi/routing.py:1328: in handle
+    await effective_context.app(scope, receive, send)
+site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/api.py:43: in create_task
+    task = repo.add(data)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.repository.TaskRepository object at 0x7f4d6e44a3f0>
+data = NewTaskData(title='ok', description='bad \udfff')
+
+    def add(self, data: NewTaskData) -> Task:
+        """Store a validated task. Status always starts as TODO (Sprint 1 rule)."""
+        created_at = self._clock()
+        with self._db.connect() as conn:
+>           cursor = conn.execute(
+                "INSERT INTO tasks (title, description, status, created_at) VALUES (?, ?, ?, ?)",
+                (data.title, data.description, TaskStatus.TODO.value, created_at),
+            )
+E           UnicodeEncodeError: 'utf-8' codec can't encode character '\udfff' in position 4: surrogates not allowed
+
+app/repository.py:44: UnicodeEncodeError
+=============================== warnings summary ===============================
+site-packages/fastapi/telemetry/_api.py:10
+  site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/e2e/test_phase2_ui.py::test_tc20_keyboard_only_status_change_and_new_task_shortcut
+FAILED tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[GET-2^63]
+FAILED tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[GET-10^20]
+FAILED tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[PATCH-2^63]
+FAILED tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[PATCH-10^20]
+FAILED tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[DELETE-2^63]
+FAILED tests/test_phase2_cases.py::test_tc13_task_id_boundaries_give_404_not_500[DELETE-10^20]
+FAILED tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[line-separator]
+FAILED tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[paragraph-separator]
+FAILED tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[surrogate-title]
+FAILED tests/test_phase2_cases.py::test_tc16_invalid_character_classes_are_rejected[surrogate-description]
+========== 11 failed, 62 passed, 150 deselected, 1 warning in 10.77s ===========

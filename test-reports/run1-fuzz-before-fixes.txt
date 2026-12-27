@@ -1,0 +1,3 @@
+Requests sent: 3000 (seed 2026)
+Answers by HTTP status: {200: 11, 201: 14, 204: 7, 404: 906, 422: 1737, 500: 325}
+HTTP 5xx answers by method: {'DELETE': 136, 'GET': 178, 'PATCH': 11}
